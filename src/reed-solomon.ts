@@ -1,15 +1,12 @@
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ReedSolomonErasure } from "@digitaldefiance/reed-solomon-erasure.wasm";
 
 /** Fresh WASM instance per call — the library singleton corrupts after reconstruct. */
 function createReedSolomon(): ReedSolomonErasure {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const wasmPath = join(
-    here,
-    "../node_modules/@digitaldefiance/reed-solomon-erasure.wasm/dist/reed_solomon_erasure_bg.wasm",
+  const wasmPath = fileURLToPath(
+    import.meta.resolve("@digitaldefiance/reed-solomon-erasure.wasm/wasm"),
   );
   return ReedSolomonErasure.fromBytes(readFileSync(wasmPath));
 }
